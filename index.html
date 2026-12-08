@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz Navidad · Susanne Drews</title>
+<meta name="claude:search" content="Interactive Christmas card by Susanne Drews: tap an envelope with a red wax seal, a card opens with a decorated palm tree under a Málaga night sky and a personal letter, then pick one of three December dramas and open the ready-made prompt in Claude or ChatGPT. Spanish, English and German.">
+<style>
+:root{--teal:#3DCEC4;--ink:#1D1D1B;--paper:#FBF6EA;--red:#C8443A;--gold:#F2C14E;--night:#0E2B30;--soft:#A9C4C4;--serif:Georgia,"Iowan Old Style","Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--paper);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:480px;margin:0 auto;padding:18px 16px 36px;position:relative;z-index:1}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97)}}
+@keyframes twinkle{50%{opacity:.25}}
+#sky{position:fixed;inset:0;pointer-events:none}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle ease-in-out infinite}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{border-left:4px solid var(--teal);padding-left:10px;font-weight:800;font-size:14px;letter-spacing:.06em;line-height:1.3}
+.logo span{color:var(--teal)}
+.logo small{display:block;font-weight:400;letter-spacing:0;color:var(--soft);font-size:12px}
+nav{display:flex;gap:4px}
+nav button{background:none;border:1px solid transparent;border-radius:99px;padding:4px 10px;font-size:13px;color:var(--soft)}
+nav button[aria-pressed=true]{border-color:var(--teal);color:var(--paper)}
+
+/* sobre */
+#cover{text-align:center;padding-top:7vh}
+#cover h1{font:400 clamp(28px,8vw,36px)/1.2 var(--serif);margin-bottom:34px;text-wrap:balance}
+#env{display:block;width:100%;max-width:340px;margin:0 auto;background:none;border:0;perspective:900px}
+.env{position:relative;display:block;aspect-ratio:3/2;filter:drop-shadow(0 18px 26px #0007)}
+.env span{position:absolute;inset:0}
+.back{background:var(--paper);border-radius:8px}
+.front{background:#EFE6D2;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.flap{background:#E4D8BD;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .6s ease}
+.env .seal{inset:auto;left:50%;top:58%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 6px #A9362D;display:grid;place-items:center;font:italic 30px var(--serif);color:var(--paper);transition:opacity .3s}
+#env.open .flap{transform:rotateX(175deg)}
+#env.open .seal{opacity:0}
+.hint{display:inline-block;margin-top:30px;background:var(--teal);color:var(--ink);font-weight:700;border-radius:99px;padding:13px 30px}
+
+/* postal */
+.sheet{background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px #0008;animation:rise .6s ease}
+.scene{display:block;width:100%;height:auto}
+.scene .l{animation:twinkle 2.4s ease-in-out infinite}
+.scene .l:nth-child(2n){animation-delay:-.8s}
+.scene .l:nth-child(3n){animation-delay:-1.6s}
+.letter{padding:26px 24px 28px;font:17px/1.65 var(--serif)}
+.letter h2{font-size:clamp(32px,9vw,40px);line-height:1.1;font-weight:400;color:var(--red);margin-bottom:18px}
+.letter p{margin-bottom:14px}
+.sign{font-style:italic;font-size:30px;color:#17857D;margin:6px 0 0}
+
+/* regalos */
+#gifts{margin-top:30px}
+#gifts h3,#result h3{font:400 27px/1.2 var(--serif);text-align:center;margin-bottom:6px}
+.lead{text-align:center;color:var(--soft);margin-bottom:20px}
+.gift{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;border-radius:16px;padding:16px;margin-bottom:12px;color:var(--ink);background:var(--c);transition:transform .15s}
+.gift:hover{transform:translateY(-3px) rotate(-.6deg)}
+.gift svg{flex:none;width:50px;height:50px}
+.gift b{display:block;font-size:18px;line-height:1.25}
+.gift small{display:block;font-size:15px;margin-top:3px}
+
+#result{animation:rise .35s ease}
+#back{background:none;border:0;color:var(--soft);padding:0 0 18px;font-size:15px}
+#result h3{margin-bottom:16px}
+.prompt{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px;font-size:16px}
+.ask{text-align:center;margin:20px 0 10px;font-weight:700}
+.ais{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{display:block;text-align:center;text-decoration:none;background:var(--teal);color:var(--ink);font-weight:700;border-radius:99px;padding:15px 8px;font-size:18px}
+#copy{display:block;margin:12px auto 0;background:none;border:0;text-decoration:underline;color:var(--soft);font-size:15px}
+#status{min-height:24px;text-align:center;color:var(--teal);font-size:15px;margin-top:8px}
+.check{border-left:3px solid var(--gold);padding-left:12px;margin-top:12px;font-size:15px}
+.rest{margin-top:30px;text-align:center;font:italic 19px/1.45 var(--serif)}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:32px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<header>
+  <div class="logo"><span>SUSANNE</span> DREWS<small>Educadora de IA</small></div>
+  <nav aria-label="Idioma / Language">
+    <button data-lang="es" aria-pressed="true">ES</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="de" aria-pressed="false">DE</button>
+  </nav>
+</header>
+
+<section id="cover">
+  <h1 data-t="cover"></h1>
+  <button id="env">
+    <span class="env" aria-hidden="true"><span class="back"></span><span class="front"></span><span class="flap"></span><span class="seal">S</span></span>
+    <span class="hint" data-t="hint"></span>
+  </button>
+</section>
+
+<section id="card" hidden>
+  <article class="sheet">
+    <svg class="scene" viewBox="0 0 400 250" role="img" aria-label="Palmera con luces de Navidad junto al mar">
+      <rect width="400" height="250" fill="#123C45"/>
+      <circle cx="326" cy="52" r="24" fill="#FBF0C9"/><circle cx="337" cy="45" r="21" fill="#123C45"/>
+      <g fill="#fff"><circle class="l" cx="38" cy="34" r="1.8"/><circle class="l" cx="74" cy="70" r="1.3"/><circle class="l" cx="52" cy="122" r="1.5"/><circle class="l" cx="120" cy="22" r="1.4"/><circle class="l" cx="276" cy="28" r="1.5"/><circle class="l" cx="360" cy="104" r="1.8"/><circle class="l" cx="305" cy="122" r="1.2"/><circle class="l" cx="378" cy="30" r="1.2"/></g>
+      <path d="M0 178h400v72H0z" fill="#1B6670"/>
+      <g stroke="#3DCEC4" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"><path d="M30 194q10-5 20 0t20 0"/><path d="M300 190q10-5 20 0t20 0"/><path d="M82 210q10-5 20 0t20 0"/><path d="M270 212q10-5 20 0"/></g>
+      <path d="M60 250c30-34 90-30 140-30s112 0 142 30z" fill="#E8CF9B"/>
+      <path d="M196 228c10-46 4-92-10-134l12-2c18 40 24 90 14 136z" fill="#8A5A3B"/>
+      <g stroke="#6E452C" stroke-width="2" fill="none"><path d="M199 207q7 4 14 0M200 186q7 4 13 0M199 164q7 4 13 0M196 142q7 4 12 0M191 120q7 4 12 0"/></g>
+      <g fill="#2E9E73">
+        <path d="M192 92C160 58 112 60 82 108c36-28 74-22 110-16z"/>
+        <path d="M192 92C176 46 134 28 96 42c44 4 70 24 96 50z"/>
+        <path d="M192 92c-10-40 8-68 46-80-24 24-34 50-46 80z"/>
+        <path d="M192 92c22-44 66-52 104-30-42-6-70 10-104 30z"/>
+        <path d="M192 92c40-20 88-4 106 46-34-34-68-38-106-46z"/>
+        <path d="M192 92c-32-4-66 18-72 60 20-32 44-46 72-60z"/>
+      </g>
+      <g fill="#F2C14E"><circle class="l" cx="101" cy="90" r="4"/><circle class="l" cx="136" cy="74" r="4"/><circle class="l" cx="123" cy="44" r="4"/><circle class="l" cx="164" cy="63" r="4"/><circle class="l" cx="224" cy="26" r="4"/><circle class="l" cx="204" cy="55" r="4"/><circle class="l" cx="268" cy="58" r="4"/><circle class="l" cx="230" cy="68" r="4"/><circle class="l" cx="284" cy="116" r="4"/><circle class="l" cx="246" cy="93" r="4"/><circle class="l" cx="132" cy="132" r="4"/><circle class="l" cx="157" cy="110" r="4"/></g>
+      <g fill="#E85D50"><circle cx="181" cy="101" r="8"/><circle cx="199" cy="104" r="8"/><circle cx="191" cy="114" r="7"/></g>
+      <path d="M192 72l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#FBF0C9"/>
+      <g><path d="M150 208h30v24h-30z" fill="#C8443A"/><path d="M165 208v24" stroke="#FBF6EA" stroke-width="5"/><path d="M226 216h24v18h-24z" fill="#3DCEC4"/><path d="M238 216v18" stroke="#1D1D1B" stroke-width="4"/></g>
+    </svg>
+    <div class="letter">
+      <h2 data-t="h2"></h2>
+      <p data-t="l1"></p>
+      <p data-t="l2"></p>
+      <p data-t="l3"></p>
+      <p data-t="l4"></p>
+      <p class="sign">Susanne</p>
+    </div>
+  </article>
+
+  <div id="gifts">
+    <h3 data-t="gh"></h3>
+    <p class="lead" data-t="lead"></p>
+    <button class="gift" style="--c:var(--teal)" data-g="0">
+      <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="7" y="22" width="40" height="27" rx="3" fill="#FBF6EA"/><rect x="4" y="15" width="46" height="10" rx="3" fill="#FBF6EA"/><path d="M27 15v34" stroke="#C8443A" stroke-width="6"/><path d="M27 15C14 15 13 3 21 5c4 1 6 6 6 10 0-4 2-9 6-10 8-2 7 10-6 10" fill="none" stroke="#C8443A" stroke-width="3.5"/></svg>
+      <span><b data-t="t0"></b><small data-t="s0"></small></span>
+    </button>
+    <button class="gift" style="--c:#F08A7E" data-g="1">
+      <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="7" y="22" width="40" height="27" rx="3" fill="#FBF6EA"/><rect x="4" y="15" width="46" height="10" rx="3" fill="#FBF6EA"/><path d="M27 15v34" stroke="#1D1D1B" stroke-width="6"/><path d="M27 15C14 15 13 3 21 5c4 1 6 6 6 10 0-4 2-9 6-10 8-2 7 10-6 10" fill="none" stroke="#1D1D1B" stroke-width="3.5"/></svg>
+      <span><b data-t="t1"></b><small data-t="s1"></small></span>
+    </button>
+    <button class="gift" style="--c:var(--gold)" data-g="2">
+      <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="7" y="22" width="40" height="27" rx="3" fill="#FBF6EA"/><rect x="4" y="15" width="46" height="10" rx="3" fill="#FBF6EA"/><path d="M27 15v34" stroke="#17857D" stroke-width="6"/><path d="M27 15C14 15 13 3 21 5c4 1 6 6 6 10 0-4 2-9 6-10 8-2 7 10-6 10" fill="none" stroke="#17857D" stroke-width="3.5"/></svg>
+      <span><b data-t="t2"></b><small data-t="s2"></small></span>
+    </button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <button id="back" data-t="back"></button>
+  <h3 id="rtitle"></h3>
+  <p class="prompt" id="prompt"></p>
+  <p class="ask" data-t="ask"></p>
+  <div class="ais">
+    <a class="go" id="claude" target="_blank" rel="noopener" href="https://claude.ai/new">Claude</a>
+    <a class="go" id="gpt" target="_blank" rel="noopener" href="https://chatgpt.com/">ChatGPT</a>
+  </div>
+  <button id="copy" data-t="copy"></button>
+  <p id="status" role="status"></p>
+  <p class="check" id="check"></p>
+  <p class="rest" data-t="rest"></p>
+</section>
+
+<footer><a href="https://susannedrews.com" target="_blank" rel="noopener">susannedrews.com</a> · <span data-t="privacy"></span></footer>
+</main>
+
+<script>
+const T={
+es:{doc:"Feliz Navidad · Susanne Drews",cover:"Te ha llegado una postal de Navidad",hint:"Abrir",
+h2:"Feliz Navidad",
+l1:"En Málaga no nieva y el turrón no se puede mandar por internet, así que te envío otra cosa.",
+l2:"Gracias por haber formado parte de mi 2026. De cada pregunta he aprendido algo, también de las que empezaban con «igual es una tontería».",
+l3:"Como diciembre viene con sus propios dramas, más abajo te dejo tres ya medio resueltos.",
+l4:"Te deseo unos días tranquilos y un 2027 en el que la tecnología te devuelva tiempo.",
+gh:"Tu regalo",lead:"¿Cuál es tu drama de diciembre?",
+t0:"La cena imposible",s0:"Una come vegano, otro solo quiere jamón.",t1:"La cuarta cena de empresa",s1:"Decir que no sin quedar fatal.",t2:"El cuñado que lo tiene todo",s2:"Y además opina de todo.",
+back:"← Volver a la postal",ask:"¿Con qué IA lo abres?",copy:"Solo copiar (para otra IA)",done:"Copiado. Si el chat sale vacío, pega.",fail:"No se ha podido copiar: selecciona el texto.",rest:"Y el rato que te ahorres, no lo llenes con trabajo.",privacy:"Esta página no guarda ningún dato.",
+p:["Ayúdame con la cena de Navidad: en la mesa hay quien come vegano y quien solo piensa en el jamón. Quiero un menú de tres platos que funcione para todos, sin cocinar dos cenas, y la lista de la compra. Antes de empezar, pregúntame en un solo mensaje cuántos somos, si hay alergias y cuánto me apetece cocinar.",
+"Quiero decir que no a una cena de Navidad más sin quedar fatal. Escríbeme tres versiones cortas para WhatsApp: una cariñosa, una con humor y una muy breve. Sin inventar excusas ni enfermedades. Antes, pregúntame en un solo mensaje quién me invita y qué relación tenemos.",
+"Necesito un regalo para mi cuñado, que ya lo tiene todo (y opina de todo). Hazme en un solo mensaje cinco preguntas rápidas sobre él y después proponme cinco regalos con precio aproximado, al menos dos que no sean objetos."],
+c:["Ojo: las alergias compruébalas tú en las etiquetas. La IA no ve tu despensa.","Ojo: léelo en voz alta antes de enviar. Si no suena a ti, cámbialo.","Ojo: antes de ilusionarte, comprueba que el regalo existe y cuánto cuesta. A veces se lo inventa."]},
+en:{doc:"Merry Christmas · Susanne Drews",cover:"You've got a Christmas card",hint:"Open",
+h2:"Merry Christmas",
+l1:"It doesn't snow in Málaga and you can't send turrón over the internet, so I'm sending you something else.",
+l2:"Thank you for being part of my 2026. Every question taught me something, including the ones that started with “this might be a silly one”.",
+l3:"Since December brings its own dramas, you'll find three of them half solved below.",
+l4:"I wish you some quiet days and a 2027 in which technology gives you time back.",
+gh:"Your present",lead:"What's your December drama?",
+t0:"The impossible dinner",s0:"One is vegan, one only wants ham.",t1:"Christmas party number four",s1:"Saying no without sounding awful.",t2:"The brother-in-law who has it all",s2:"Including an opinion on everything.",
+back:"← Back to the card",ask:"Which AI do you use?",copy:"Just copy (for another AI)",done:"Copied. If the chat is empty, paste it.",fail:"Couldn't copy: please select the text.",rest:"And please don't fill the time you save with work.",privacy:"This page stores no data.",
+p:["Help me with Christmas dinner: someone at the table is vegan and someone only thinks about ham. I want a three-course menu that works for everyone, without cooking two dinners, plus a shopping list. Before you start, ask me in one message how many we are, whether anyone has allergies and how much I feel like cooking.",
+"I want to say no to one more Christmas dinner without sounding awful. Write me three short WhatsApp versions: a warm one, a funny one and a very brief one. No made-up excuses or illnesses. First, ask me in one message who invited me and how we know each other.",
+"I need a present for my brother-in-law, who already has everything (and has an opinion on everything). Ask me five quick questions about him in one message, then suggest five presents with a rough price, at least two of which aren't objects."],
+c:["Careful: check allergies on the labels yourself. AI can't see your pantry.","Careful: read it out loud before sending. If it doesn't sound like you, change it.","Careful: before you get excited, check the present exists and what it costs. AI sometimes makes things up."]},
+de:{doc:"Frohe Weihnachten · Susanne Drews",cover:"Du hast Weihnachtspost",hint:"Öffnen",
+h2:"Frohe Weihnachten",
+l1:"In Málaga schneit es nicht, und Turrón lässt sich schlecht mailen, deshalb schicke ich dir etwas anderes.",
+l2:"Danke, dass du Teil meines Jahres 2026 warst. Ich habe aus jeder Frage etwas gelernt, auch aus denen, die mit „Vielleicht ist das eine blöde Frage“ anfingen.",
+l3:"Weil der Dezember seine eigenen Dramen mitbringt, findest du unten drei davon schon halb gelöst.",
+l4:"Ich wünsche dir ruhige Tage und ein 2027, in dem dir die Technik Zeit zurückgibt.",
+gh:"Dein Geschenk",lead:"Was ist dein Dezemberdrama?",
+t0:"Das unmögliche Essen",s0:"Eine isst vegan, einer will nur Schinken.",t1:"Weihnachtsfeier Nummer vier",s1:"Absagen, ohne blöd dazustehen.",t2:"Der Schwager, der alles hat",s2:"Auch zu allem eine Meinung.",
+back:"← Zurück zur Karte",ask:"Mit welcher KI öffnest du es?",copy:"Nur kopieren (für eine andere KI)",done:"Kopiert. Ist der Chat leer, einfach einfügen.",fail:"Kopieren ging nicht: Bitte markiere den Text.",rest:"Und die gesparte Zeit füllst du bitte nicht mit Arbeit.",privacy:"Diese Seite speichert keine Daten.",
+p:["Hilf mir mit dem Weihnachtsessen: Am Tisch isst jemand vegan und jemand denkt nur an Schinken. Ich möchte ein Drei-Gänge-Menü, das für alle funktioniert, ohne zweimal zu kochen, dazu eine Einkaufsliste. Frag mich vorher in einer einzigen Nachricht, wie viele wir sind, ob es Allergien gibt und wie viel Lust ich aufs Kochen habe.",
+"Ich möchte noch ein Weihnachtsessen absagen, ohne blöd dazustehen. Schreib mir drei kurze Versionen für WhatsApp: eine herzliche, eine lustige und eine ganz knappe. Ohne erfundene Ausreden oder Krankheiten. Frag mich vorher in einer einzigen Nachricht, wer mich einlädt und wie wir zueinander stehen.",
+"Ich brauche ein Geschenk für meinen Schwager, der schon alles hat (und zu allem eine Meinung). Stell mir in einer einzigen Nachricht fünf kurze Fragen über ihn und schlag dann fünf Geschenke mit ungefährem Preis vor, mindestens zwei davon keine Gegenstände."],
+c:["Achtung: Allergien prüfst du selbst auf den Etiketten. Die KI sieht deine Vorratskammer nicht.","Achtung: Lies es vor dem Abschicken laut. Klingt es nicht nach dir, ändere es.","Achtung: Prüf erst, ob es das Geschenk wirklich gibt und was es kostet. Manchmal erfindet die KI etwas."]}
+};
+T.rem={...T.es,l2:"Coincidimos en el Congreso REM en Antequera y no quería cerrar el año sin felicitarte."};
+const $=id=>document.getElementById(id);
+let lang="es",opened=false,pick=null;
+const rem=location.hash==="#rem";
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang==="rem"?"es":lang;document.title=t.doc;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===(lang==="rem"?"es":lang)));
+  $("cover").hidden=opened;$("card").hidden=!opened||pick!==null;$("result").hidden=pick===null;$("status").textContent="";
+  if(pick!==null){
+    $("rtitle").textContent=t["t"+pick];$("prompt").textContent=t.p[pick];$("check").textContent=t.c[pick];
+    const q=encodeURIComponent(t.p[pick]);
+    $("claude").href="https://claude.ai/new?q="+q;
+    $("gpt").href="https://chatgpt.com/?q="+q;
+  }
+}
+async function copy(){
+  const text=T[lang].p[pick];let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();
+    try{ok=document.execCommand("copy")}catch(e2){}a.remove();
+  }
+  $("status").textContent=ok?T[lang].done:T[lang].fail;
+}
+$("env").onclick=()=>{$("env").classList.add("open");setTimeout(()=>{opened=true;render();scrollTo(0,0)},750)};
+document.querySelectorAll(".gift").forEach(b=>b.onclick=()=>{pick=+b.dataset.g;render();scrollTo(0,0)});
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang==="es"&&rem?"rem":b.dataset.lang;try{history.replaceState(null,"",lang==="es"?location.pathname+location.search:"#"+lang)}catch(e){}render()});
+$("back").onclick=()=>{pick=null;render();$("gifts").scrollIntoView()};
+["claude","gpt"].forEach(i=>$(i).addEventListener("click",copy));
+$("copy").onclick=copy;
+function fromHash(){const h=location.hash.slice(1);lang=T[h]?h:"es";render()}
+addEventListener("hashchange",fromHash);fromHash();
+for(let i=0;i<40;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDuration=2+Math.random()*4+"s";s.style.animationDelay=-Math.random()*5+"s";$("sky").appendChild(s)}
+</script>
+</body>
+</html>
